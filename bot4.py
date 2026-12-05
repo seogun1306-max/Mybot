@@ -4155,9 +4155,9 @@ async def slash_quiz(interaction: discord.Interaction) -> None:
     question, status = await reserve_quiz_question(interaction.guild.id, interaction.user.id)
     if question is None:
         if status == "daily_limit":
-            await interaction.response.send_message("오늘 토벌 한도인 **30문제**를 모두 사용했어요. 내일 다시 도전해 주세요!", ephemeral=True)
+            await interaction.response.send_message("오늘 한도인 **30문제**를 모두 사용했어요. 내일 다시 도전해 주세요!", ephemeral=True)
         else:
-            await interaction.response.send_message("아직 출제하지 않은 문제가 남아 있지 않아요. 새로운 문제가 추가되면 다시 도전해 주세요!", ephemeral=True)
+            await interaction.response.send_message("모든 문제가 소진되었어요. 조금만 기다려주세요", ephemeral=True)
         return
 
     view = QuizView(interaction.user.id, interaction.guild.id, question)
@@ -4259,7 +4259,7 @@ async def slash_teach(interaction: discord.Interaction) -> None:
 
 
 class UsagiLearnedWordsView(discord.ui.View):
-    """모든 서버에서 공유되는 우사기의 학습 단어를 페이지 단위로 보여줍니다."""
+    """우사기가 배운 단어를 페이지 단위로 보여줍니다."""
 
     PAGE_SIZE = 8
 
@@ -4296,7 +4296,7 @@ class UsagiLearnedWordsView(discord.ui.View):
             teacher = str(row["teacher_name"] or "알 수 없는 사용자").replace("`", "")
             embed.add_field(
                 name=f"📌 {word}",
-                value=f"{response}\n\n가르친 사람: `{teacher}`",
+                value=f"{response}\n\n가르친 사람: `📕{teacher}`",
                 inline=False,
             )
         embed.set_footer(text="배운 말을 삭제하려면 관리자에게 /우사기단어삭제를 요청해 주세요.")
@@ -4325,7 +4325,7 @@ class UsagiLearnedWordsView(discord.ui.View):
         await interaction.response.edit_message(embed=self.make_embed(), view=self)
 
 
-@bot.tree.command(name="우사기정보", description="모든 서버에서 우사기가 배운 말을 확인해요.")
+@bot.tree.command(name="우사기정보", description="우사기가 배운 말을 확인해요.")
 @app_commands.guild_only()
 async def slash_usagi_info(interaction: discord.Interaction) -> None:
     assert DB is not None and interaction.guild is not None
