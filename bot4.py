@@ -3282,7 +3282,7 @@ async def build_event_embed(event_id: int) -> discord.Embed | None:
     embed.add_field(name="🎟️ 당첨자 수", value=f"{int(event['winner_count'])}명", inline=True)
     embed.add_field(name="🎪 개최자", value=f"<@{int(event['host_id'])}>", inline=True)
     embed.add_field(name="👥 참여 현황", value=f"{len(participants)}명 참여", inline=True)
-    embed.add_field(name="🍎 참가비", value=fee_text, inline=True)
+    embed.add_field(name="🪙 참가비", value=fee_text, inline=True)
     embed.add_field(name="⏱️ 종료까지", value=f"<t:{end_timestamp}:R>", inline=False)
     embed.set_footer(text="진행중 • 이벤트에 참여하려면 아래 버튼을 눌러주세요.")
     return embed
@@ -3333,7 +3333,7 @@ class EventView(discord.ui.View):
         ) as cursor:
             already_joined = await cursor.fetchone()
         if already_joined:
-            await interaction.response.send_message("이미 이벤트에 참여하고 있어요.", ephemeral=True)
+            await interaction.response.send_message("이미 이벤트에 참여했어요.", ephemeral=True)
             return
 
         fee = int(event["entry_fee"])
@@ -3382,7 +3382,7 @@ class EventView(discord.ui.View):
             await refund_event_currency(interaction.guild.id, interaction.user, fee, fee_type)
         embed = await build_event_embed(self.event_id)
         await interaction.response.edit_message(embed=embed, view=self)
-        await interaction.followup.send("참여를 취소했어요. 참가비는 돌려드렸어요.", ephemeral=True)
+        await interaction.followup.send("참여를 취소했어요.", ephemeral=True)
 
     @discord.ui.button(label="참여자 보기", style=discord.ButtonStyle.secondary, emoji="👥")
     async def show_participants(self, interaction: discord.Interaction, button: discord.ui.Button):
@@ -3833,10 +3833,10 @@ async def do_work(member: discord.Member) -> str:
         remaining = WORK_COOLDOWN_SECONDS - (now - float(latest["last_work"] or now))
         return f"아직 제초할 수 없어요. **{format_duration(remaining)}** 후에 다시 시도해 주세요."
     updated = await ensure_user(member.guild.id, member.id)
-    return f"🌿 제초를 마쳤어요! **{earned:,}엔**을 벌었어요.\n현재 엔: **{int(updated['coins']):,}**"
+    return f"제초를 마쳤어요! **{earned:,}엔**을 벌었어요.\n현재 엔: **{int(updated['coins']):,}**"
 
 
-@bot.tree.command(name="제초하기", description="30분마다 제초하고 1,000~3,500엔을 벌 수 있어요.")
+@bot.tree.command(name="제초하기", description="30분마다 제초하고 최대 3,500엔을 벌 수 있어요.")
 @app_commands.guild_only()
 async def slash_work(interaction: discord.Interaction) -> None:
     if interaction.guild is None or not isinstance(interaction.user, discord.Member):
@@ -4090,7 +4090,7 @@ class QuizView(discord.ui.View):
         description = f"{question}\n\n정답을 선택하면 **500엔**을 받을 수 있어요. (하루 최대 30문제)"
         if note:
             description += f"\n\n{note}"
-        return make_embed("⚔️ 토벌 상식 퀴즈", description, discord.Color.blurple())
+        return make_embed("⚔️ 토벌 퀴즈", description, discord.Color.blurple())
 
     async def interaction_check(self, interaction: discord.Interaction) -> bool:
         if interaction.user.id != self.player_id:
