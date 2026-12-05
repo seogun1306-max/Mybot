@@ -4293,10 +4293,10 @@ class UsagiLearnedWordsView(discord.ui.View):
         for row in page_rows:
             word = str(row["trigger_text"])
             response = str(row["response"])
-            teacher = str(row["teacher_name"] or "알 수 없는 사용자").replace("`", "")
+            teacher = str(row["📕 teacher_name"] or "알 수 없는 사용자").replace("`", "")
             embed.add_field(
                 name=f"📌 {word}",
-                value=f"{response}\n\n가르친 사람: `📕{teacher}`",
+                value=f"{response}\n\n가르친 사람: `{teacher}`",
                 inline=False,
             )
         embed.set_footer(text="배운 말을 삭제하려면 관리자에게 /우사기단어삭제를 요청해 주세요.")
